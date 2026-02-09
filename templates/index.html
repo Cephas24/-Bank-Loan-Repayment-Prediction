@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Prédiction de Prêt</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Corps de la page avec gradient animé */
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(-45deg, #6a11cb, #2575fc, #ff5f6d, #ffc371);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        /* Container avec animation fade-in */
+        .container {
+            background-color: rgba(255,255,255,0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0px 12px 30px rgba(0,0,0,0.4);
+            max-width: 600px;
+            transform: translateY(-20px);
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        /* Titre avec effet léger */
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333333;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* Boutons stylés */
+        .btn-primary {
+            background: linear-gradient(45deg, #2575fc, #6a11cb);
+            border: none;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Labels et inputs */
+        label {
+            font-weight: 500;
+        }
+        .form-control, .form-select {
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #6a11cb;
+            box-shadow: 0 0 8px rgba(106,17,203,0.3);
+        }
+
+        /* Message de prédiction animé */
+        .alert-success {
+            text-align: center;
+            font-weight: bold;
+            animation: popIn 0.5s ease forwards;
+        }
+        @keyframes popIn {
+            0% {transform: scale(0.7); opacity: 0;}
+            100% {transform: scale(1); opacity: 1;}
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Prédiction de prêt</h2>
+    <form action="/predict" method="post">
+        <!-- Dependents -->
+        <div class="mb-3">
+            <label>Nombre de personnes à charge</label>
+            <select name="Dependents" class="form-select" required>
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3+</option>
+            </select>
+        </div>
+
+        <!-- Education -->
+        <div class="mb-3">
+            <label>Niveau d'éducation</label>
+            <select name="Education" class="form-select" required>
+                <option value="1">Diplômé</option>
+                <option value="0">Non diplômé</option>
+            </select>
+        </div>
+
+        <!-- Self_Employed -->
+        <div class="mb-3">
+            <label>Travailleur indépendant</label>
+            <select name="Self_Employed" class="form-select" required>
+                <option value="1">Oui</option>
+                <option value="0">Non</option>
+            </select>
+        </div>
+
+        <!-- ApplicantIncome -->
+        <div class="mb-3">
+            <label>Revenu du demandeur</label>
+            <input type="number" name="ApplicantIncome" class="form-control" required>
+        </div>
+
+        <!-- CoapplicantIncome -->
+        <div class="mb-3">
+            <label>Revenu du co-demandeur</label>
+            <input type="number" name="CoapplicantIncome" class="form-control" required>
+        </div>
+
+        <!-- LoanAmount -->
+        <div class="mb-3">
+            <label>Montant du prêt</label>
+            <input type="number" name="LoanAmount" class="form-control" required>
+        </div>
+
+        <!-- Loan_Amount_Term -->
+        <div class="mb-3">
+            <label>Durée du prêt (en mois)</label>
+            <input type="number" name="Loan_Amount_Term" class="form-control" required>
+        </div>
+
+        <!-- Credit_History -->
+        <div class="mb-3">
+            <label>Historique de crédit</label>
+            <select name="Credit_History" class="form-select" required>
+                <option value="1">Bon</option>
+                <option value="0">Mauvais</option>
+            </select>
+        </div>
+
+        <!-- Property_Area -->
+        <div class="mb-3">
+            <label>Zone de la propriété</label>
+            <select name="Property_Area" class="form-select" required>
+                <option value="2">Urbain</option>
+                <option value="1">Semi-urbain</option>
+                <option value="0">Rural</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Prédire</button>
+    </form>
+
+    {% if prediction_text %}
+    <div class="alert alert-success mt-4" role="alert">
+        {{ prediction_text }}
+    </div>
+    {% endif %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
