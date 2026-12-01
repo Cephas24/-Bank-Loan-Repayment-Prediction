@@ -100,17 +100,25 @@ A web application developed with Flask allows users to enter an applicant's info
 ```text
 Bank-Loan-Prediction/
 │
-├── app.py                  # Flask application
-├── model/                  # Trained Machine Learning model
-├── templates/              # HTML templates
-├── static/                 # CSS and static resources
-├── notebooks/              # EDA and model training
-├── data/                   # Dataset
-├── requirements.txt        # Project dependencies
-└── README.md               # Project documentation
+├── statique/              # Static files (CSS, images, etc.)
+│
+├── templates/             # HTML templates for the Flask application
+│
+├── app.py                 # Main Flask application
+│
+├── demo.ipynb             # Project demonstration notebook
+│
+├── loanBank.ipynb         # Data analysis and model development
+│
+├── logistic_model.pkl     # Serialized Logistic Regression model
+│
+├── train.csv              # Training dataset
+│
+├── test.csv               # Testing dataset
+│
+└── README.md              # Project documentation
 ```
 
-*Note: Adapt this structure to match your actual repository.*
 
 ## ⚙️ Installation and Setup
 
@@ -178,8 +186,6 @@ http://127.0.0.1:5000
 **Kayaba Jean Cephas SANDWIDI**
 
 Data Science Engineering Student
-
-- GitHub: [Cephas24](https://github.com/Cephas24)
 - LinkedIn: [heiscephas](https://www.linkedin.com/in/heiscephas/)
 
 ---
